@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    @apply text-slate-800;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  input[type="checkbox"] {
+    @apply w-4 h-4 text-primary-600 border-slate-300 rounded focus:ring-primary-500 cursor-pointer;
+  }
+
+  select,
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  textarea {
+    @apply w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all;
+  }
+
+  select {
+    @apply bg-white cursor-pointer;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-card border border-slate-200 p-6 transition-shadow duration-200 hover:shadow-cardHover;
+  }
+
+  .input-group {
+    @apply space-y-1.5;
+  }
+
+  .input-label {
+    @apply block text-sm font-medium text-slate-700;
+  }
+
+  .table-header {
+    @apply px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-50;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm text-slate-700 whitespace-nowrap;
+  }
+
+  .table-row {
+    @apply border-t border-slate-200 hover:bg-slate-50 transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-800 mb-4;
+  }
+
+  .divider {
+    @apply h-px bg-slate-200 my-4;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  .file-drop-zone {
+    @apply border-2 border-dashed border-slate-300 rounded-xl p-12 text-center transition-all duration-200 cursor-pointer hover:border-primary-400 hover:bg-primary-50;
+  }
+
+  .file-drop-zone.dragover {
+    @apply border-primary-500 bg-primary-100;
+  }
+
+  .label-preview-container {
+    @apply bg-slate-100 rounded-lg p-4 overflow-auto flex items-center justify-center;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 5mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+  }
+
+  .print-no-break {
+    page-break-inside: avoid;
+  }
+
+  .label-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    padding: 0;
+    margin: 0;
+  }
+
+  .label-item {
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
